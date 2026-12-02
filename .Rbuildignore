@@ -1,2 +1,15 @@
 thirdParty/cget
 ^\.github$
+^\.pixi$
+^binaries$
+^test_output$
+^SAIGEQTL_.*\.(tar\.gz|tgz)$
+^\.dockerignore$
+^\.lintr$
+^expected_output$
+^extdata/expected_output$
+^extdata/output$
+^extdata/input/nfam_100_nindep_0_step1_includeMoreRareVariants_poly_22chr\.forCate_vr\.markerid\.list$
+^src/SAIGE$
+^src/install\.log$
+^src/m_varRatioVa$

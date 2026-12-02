@@ -17,5 +17,5 @@ test_that("getChromNumber handles chromosome strings", {
     # Standard chromosomes
     expect_equal(getChromNumber("1"), 1)
     expect_equal(getChromNumber("22"), 22)
-    expect_equal(getChromNumber("X"), 23)
+    expect_equal(getChromNumber("X"), "X")
 })

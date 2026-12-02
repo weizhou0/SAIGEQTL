@@ -1,74 +1,43 @@
-# Docker Build and Release Guide
+# Docker builds and validation
 
-## Building Docker Images
-
-### Build for Current Version (0.3.5)
-
-```bash
-# Build the image (run from qtl/ root directory, not qtl/docker/)
-docker build -t "saigeqtl" -f docker/Dockerfile .
-
-# Tag with both version number and latest
-docker tag saigeqtl wzhou88/saigeqtl:0.3.5
-docker tag saigeqtl wzhou88/saigeqtl:latest
-
-# Push both tags to Docker Hub
-docker push wzhou88/saigeqtl:0.3.5
-docker push wzhou88/saigeqtl:latest
-```
-
-### Build for New Version (Template)
+Run these commands from the repository root. The Linux images run on Linux
+hosts and on macOS through Docker Desktop. Build both CPU architectures for
+Intel/AMD systems and Apple Silicon/ARM systems:
 
 ```bash
-# Replace X.Y.Z with your version number
-VERSION=X.Y.Z
-
-# Build the image
-docker build -t "saigeqtl" -f docker/Dockerfile .
-
-# Tag with both version number and latest
-docker tag saigeqtl wzhou88/saigeqtl:$VERSION
-docker tag saigeqtl wzhou88/saigeqtl:latest
-
-# Push both tags to Docker Hub  
-docker push wzhou88/saigeqtl:$VERSION
-docker push wzhou88/saigeqtl:latest
+docker buildx build --platform linux/amd64,linux/arm64 \
+  -f docker/Dockerfile -t saigeqtl:0.3.6.1-test --load .
 ```
 
-## Testing Docker Images
+Multi-platform `--load` requires Docker's containerd image store (the default in
+recent Docker Desktop). With a classic image store, build and load one platform
+at a time with distinct tags, or export an OCI archive with
+`--output type=oci,dest=saigeqtl.oci.tar`.
 
-### Test the Built Image
+The build installs the frozen Pixi environment, builds an R source archive,
+installs it, runs the genotype packing regression test, and checks all four CLI
+help commands. Any installation or regression failure stops the build.
+
+Validate each platform, including the bundled example data:
 
 ```bash
-# Test version-specific tag
-docker run --rm wzhou88/saigeqtl:0.3.5 step1_fitNULLGLMM_qtl.R --help
-
-# Test latest tag
-docker run --rm wzhou88/saigeqtl:latest step1_fitNULLGLMM_qtl.R --help
-
-# Test with example data
-docker run --rm wzhou88/saigeqtl:latest pixi run R -e "library(SAIGEQTL); packageVersion('SAIGEQTL')"
+for platform in linux/amd64 linux/arm64; do
+  docker run --rm --platform "$platform" saigeqtl:0.3.6.1-test \
+    bash testing/run_regression_test.sh comprehensive
+done
 ```
 
-## Available Tags
+Inputs are available at both `/app/extdata/input` and `/usr/local/bin/input`.
+Mount user data and outputs and pass absolute paths, for example `-v "$PWD:/data"`
+with `--outputPrefix=/data/results/gene_1`.
 
-- `wzhou88/saigeqtl:latest` - Always points to the most recent stable release
-- `wzhou88/saigeqtl:0.3.5` - Specific version 0.3.5 (current stable, adds --solverMethod flag)
-- `wzhou88/saigeqtl:0.3.4` - Previous version 0.3.4
-- `wzhou88/saigeqtl:0.3.2` - Previous version 0.3.2
+After validation, a maintainer can publish both architectures together:
 
-## Notes
-
-- **Build Context**: Always run `docker build` from the qtl/ root directory, not from qtl/docker/
-- **Dockerfile Location**: Use `-f docker/Dockerfile` to specify the Dockerfile path
-- **Multi-platform**: The Dockerfile uses Ubuntu 20.04 base and should work on most platforms
-- **Size**: Final image is approximately ~2GB including R, dependencies, and SAIGE-QTL
-
-## Automated Builds
-
-For automated builds via GitHub Actions, the version tagging happens automatically when you run:
 ```bash
-./scripts/update_version.sh X.Y.Z
+docker buildx build --platform linux/amd64,linux/arm64 \
+  -f docker/Dockerfile -t wzhou88/saigeqtl:0.3.6.1 \
+  -t wzhou88/saigeqtl:latest --push .
 ```
 
-This triggers CI/CD that builds and pushes both `wzhou88/saigeqtl:X.Y.Z` and `wzhou88/saigeqtl:latest`.
+The GitHub Docker action uses the same two platforms. A local build or branch
+push does not update the published Docker Hub tags.

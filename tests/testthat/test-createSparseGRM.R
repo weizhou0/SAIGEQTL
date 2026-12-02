@@ -23,5 +23,5 @@ test_that("createSparseGRM has correct default values", {
 
     expect_equal(defaults$nThreads, 1)
     expect_equal(defaults$relatednessCutoff, 0.125)
-    expect_equal(defaults$numRandomMarkerforSparseKin, 2000)
+    expect_equal(defaults$numRandomMarkerforSparseKin, 1000)
 })

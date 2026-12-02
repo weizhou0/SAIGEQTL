@@ -36,3 +36,7 @@ test_output/compare_outputs.R
 .developer_guide.md
 .DS_Store
 R/.Rhistory
+
+# Locally generated package archives (published binaries live in binaries/)
+/SAIGEQTL_*.tar.gz
+/SAIGEQTL_*.tgz

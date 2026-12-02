@@ -1,9 +1,5 @@
 PKG_CPPFLAGS = \
 -std=c++14 \
--isystem ../.pixi/envs/default/include \
--I ../.pixi/envs/default/lib/R/library/RcppNumerical/include \
--I ../.pixi/envs/default/lib/R/library/RcppArmadillo/include \
--I ../.pixi/envs/default/lib/R/library/RcppEigen/include \
 -I ../thirdParty/cget/include \
 -I ../thirdParty/cget/lib \
 -I ../thirdParty/cget/lib64 \
@@ -13,6 +9,13 @@ CXX_STD = CXX14
 
 PKG_LIBS = $(ZLIB_LIB) $(LAPACK_LIBS) $(BLAS_LIBS) $(FLIBS) -L../thirdParty/cget/lib/ -L../thirdParty/cget/lib64/ -lsuperlu -lzstd -L../lib64 -llapack -fopenmp
 PKG_LIBS += $(shell ${R_HOME}/bin/Rscript -e "RcppParallel::RcppParallelLibs()")
+
+# Pixi/Conda dependencies must also resolve when R unpacks a source archive
+# outside the checkout. R package headers are supplied through LinkingTo.
+ifneq ($(CONDA_PREFIX),)
+PKG_CPPFLAGS += -isystem "$(CONDA_PREFIX)/include"
+PKG_LIBS += -L"$(CONDA_PREFIX)/lib"
+endif
 
 
 #OBJECTS = RcppExports.o SAIGE_fitGLMM_fast.o getMem.o VCF.o BGEN.o PLINK.o SAIGE_test.o SPA_binary.o SPA.o SPA_survival.o UTIL.o Main.o test.o CCT.o 

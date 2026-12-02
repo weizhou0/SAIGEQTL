@@ -22,6 +22,9 @@ thirdParty/
 # Ignore Docker readme (not needed in image)
 docker/readme.md
 
-# Ignore test output
-*.rda
-*.txt
+# Ignore generated output, but retain the tutorial inputs.
+extdata/output/
+test_output/
+binaries/
+SAIGEQTL_*.tar.gz
+SAIGEQTL_*.tgz

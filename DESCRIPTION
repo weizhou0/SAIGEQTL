@@ -2,8 +2,8 @@ Package: SAIGEQTL
 Type: Package
 Title: Scalable and Accurate Expression Quantitative Trait Locus Mapping
     for Single-Cell Studies
-Version: 0.3.6.0
-Date: 2026-4-7
+Version: 0.3.6.1
+Date: 2026-12-01
 Authors@R: c(
     person("Wei", "Zhou", email = "wzhou@broadinstitute.org", role = c("cre", "aut")),
     person("Anna", "Cuomo", email = "annacuomo92@gmail.com", role = c("aut", "ctb")),
@@ -45,6 +45,7 @@ LinkingTo:
     Rcpp,
     RcppArmadillo (>= 0.10.7.5),
     RcppEigen,
+    RcppNumerical,
     RcppParallel
 VignetteBuilder: knitr
 SystemRequirements: GNU make

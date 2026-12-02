@@ -27,4 +27,5 @@ runs:
       with:
         push: true
         file: docker/Dockerfile
+        platforms: linux/amd64,linux/arm64
         tags: ${{ inputs.username }}/saigeqtl:${{ inputs.tag }}

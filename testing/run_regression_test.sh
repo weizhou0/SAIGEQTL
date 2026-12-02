@@ -364,6 +364,7 @@ reconfigure_library() {
 
 # Shared Step 1 function - runs NULL GLMM fitting once for all formats
 run_shared_step1() {
+    mkdir -p "$SAIGEQTL_TEST_DIR"
     local step1_prefix="$SAIGEQTL_TEST_DIR/nindep_100_ncell_100_lambda_2_tauIntraSample_0.5_gene_1_shared"
     
     # Check if Step 1 outputs already exist

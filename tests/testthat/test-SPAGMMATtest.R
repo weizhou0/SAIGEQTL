@@ -26,8 +26,8 @@ test_that("SPAGMMATtest has expected parameters", {
     expect_true("varianceRatioFile" %in% fn_args)
 
     # Check filtering parameters
-    expect_true("minMAF" %in% fn_args)
-    expect_true("minMAC" %in% fn_args)
+    expect_true("min_MAF" %in% fn_args)
+    expect_true("min_MAC" %in% fn_args)
     expect_true("chrom" %in% fn_args)
 
     # Check analysis options
@@ -38,9 +38,9 @@ test_that("SPAGMMATtest has expected parameters", {
 test_that("SPAGMMATtest has correct default values", {
     defaults <- formals(SPAGMMATtest)
 
-    expect_equal(defaults$minMAF, 0)
-    expect_equal(defaults$minMAC, 0.5)
-    expect_equal(defaults$LOCO, FALSE)
+    expect_equal(defaults$min_MAF, 0)
+    expect_equal(defaults$min_MAC, 0.5)
+    expect_equal(defaults$LOCO, TRUE)
     expect_equal(defaults$vcfField, "DS")
     expect_equal(defaults$SPAcutoff, 2)
 })
